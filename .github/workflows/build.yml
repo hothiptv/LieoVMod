@@ -1,25 +1,29 @@
-name: Build
+name: Build NeoForge Mod
 
-on: [push, pull_request]
+on:
+  push:
+  workflow_dispatch:
 
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout repository
+      - name: Tai ma nguon
         uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-          fetch-tags: true
 
-      - name: Setup JDK 21
+      - name: Cai dat Java 21
         uses: actions/setup-java@v4
         with:
           java-version: '21'
           distribution: 'temurin'
 
-      - name: Setup Gradle
-        uses: gradle/actions/setup-gradle@v4
+      - name: Dong goi file JAR
+        run: |
+          chmod +x gradlew
+          ./gradlew build
 
-      - name: Build with Gradle
-        run: ./gradlew build
+      - name: Xuat file Mod
+        uses: actions/upload-artifact@v4
+        with:
+          name: blockoutline-mod
+          path: build/libs/*.jar
